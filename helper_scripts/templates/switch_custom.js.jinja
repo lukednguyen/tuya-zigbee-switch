@@ -139,6 +139,16 @@ const romasku = {
             access: "ALL",
             entityCategory: "config",
         }),
+    relayOutputPolicy: (name, endpointName) =>
+        enumLookup({
+            name,
+            endpointName,
+            lookup: { follow_state: 0, always_on: 1 },
+            cluster: "genOnOff",
+            attribute: { ID: 0xff03, type: 0x30 }, // Enum8
+            description: "Physical relay output: follow the logical state, or stay ON (the logical state then only drives the indicator LED)",
+            entityCategory: "config",
+        }),
     batteryPercentage: () => {
         const result = numeric({
             name: "battery",
@@ -477,6 +487,7 @@ const definitions = [
             {% for relayName in device.relayIndicatorNames %}
             romasku.relayIndicatorMode("{{relayName}}_indicator_mode", "{{relayName}}"),
             romasku.relayIndicator("{{relayName}}_indicator", "{{relayName}}"),
+            romasku.relayOutputPolicy("{{relayName}}_output_policy", "{{relayName}}"),
             {% endfor %}
             {% for coverName in device.coverNames %}
             windowCovering({ 

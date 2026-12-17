@@ -33,6 +33,8 @@ void relay_cluster_on_write_attr(zigbee_relay_cluster *cluster,
 void relay_cluster_store_attrs_to_nv(zigbee_relay_cluster *cluster);
 void relay_cluster_load_attrs_from_nv(zigbee_relay_cluster *cluster);
 void relay_cluster_handle_startup_mode(zigbee_relay_cluster *cluster);
+void relay_cluster_store_output_policy(zigbee_relay_cluster *cluster);
+void relay_cluster_load_output_policy(zigbee_relay_cluster *cluster);
 
 void sync_indicator_led(zigbee_relay_cluster *cluster);
 
@@ -57,6 +59,7 @@ void relay_cluster_add_to_endpoint(zigbee_relay_cluster *cluster,
     relay_cluster_by_endpoint[endpoint->endpoint] = cluster;
     cluster->endpoint = endpoint->endpoint;
     relay_cluster_load_attrs_from_nv(cluster);
+    relay_cluster_load_output_policy(cluster);
 
     cluster->relay->callback_param = cluster;
     cluster->relay->on_change      = (relay_callback_t)relay_cluster_on_relay_change;
@@ -73,11 +76,13 @@ void relay_cluster_add_to_endpoint(zigbee_relay_cluster *cluster,
                    ATTR_WRITABLE, cluster->indicator_led_mode);
         SETUP_ATTR(3, ZCL_ATTR_ONOFF_INDICATOR_STATE, ZCL_DATA_TYPE_BOOLEAN,
                    ATTR_WRITABLE, cluster->indicator_state);
+        SETUP_ATTR(4, ZCL_ATTR_ONOFF_OUTPUT_POLICY, ZCL_DATA_TYPE_ENUM8,
+                   ATTR_WRITABLE, cluster->output_policy);
     }
 
     endpoint->clusters[endpoint->cluster_count].cluster_id      = ZCL_CLUSTER_ON_OFF;
     endpoint->clusters[endpoint->cluster_count].attribute_count =
-        cluster->indicator_led != NULL ? 4 : 2;
+        cluster->indicator_led != NULL ? 5 : 2;
     endpoint->clusters[endpoint->cluster_count].attributes   = cluster->attr_infos;
     endpoint->clusters[endpoint->cluster_count].is_server    = 1;
     endpoint->clusters[endpoint->cluster_count].cmd_callback =
@@ -208,6 +213,11 @@ void relay_cluster_on_relay_change(zigbee_relay_cluster *cluster,
 
 void relay_cluster_on_write_attr(zigbee_relay_cluster *cluster,
                                  uint16_t attribute_id) {
+    if (attribute_id == ZCL_ATTR_ONOFF_OUTPUT_POLICY) {
+        relay_set_pinned_on(cluster->relay,
+                            cluster->output_policy == ZCL_ONOFF_OUTPUT_POLICY_ALWAYS_ON);
+        relay_cluster_store_output_policy(cluster);
+    }
     if (attribute_id == ZCL_ATTR_ONOFF_INDICATOR_STATE) {
         sync_indicator_led(cluster);
     }
@@ -291,4 +301,27 @@ void relay_cluster_handle_startup_mode(zigbee_relay_cluster *cluster) {
 
     // Restore indicator LED state
     sync_indicator_led(cluster);
+}
+
+void relay_cluster_store_output_policy(zigbee_relay_cluster *cluster) {
+    uint8_t policy = cluster->output_policy;
+
+    hal_nvm_write(NV_ITEM_RELAY_OUTPUT_POLICY(cluster->relay_idx),
+                  sizeof(policy), &policy);
+}
+
+void relay_cluster_load_output_policy(zigbee_relay_cluster *cluster) {
+    uint8_t policy = ZCL_ONOFF_OUTPUT_POLICY_FOLLOW_STATE;
+
+    if (hal_nvm_read(NV_ITEM_RELAY_OUTPUT_POLICY(cluster->relay_idx),
+                     sizeof(policy), &policy) != HAL_NVM_SUCCESS ||
+        policy > ZCL_ONOFF_OUTPUT_POLICY_ALWAYS_ON) {
+        policy = ZCL_ONOFF_OUTPUT_POLICY_FOLLOW_STATE;
+    }
+    cluster->output_policy = policy;
+    // Pin before the startup mode runs so it can't cut the output. This is a
+    // no-op when the policy is follow_state, and relay_init() also honours the
+    // flag in case it runs after this.
+    relay_set_pinned_on(cluster->relay,
+                        policy == ZCL_ONOFF_OUTPUT_POLICY_ALWAYS_ON);
 }

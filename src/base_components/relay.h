@@ -13,6 +13,7 @@ typedef struct {
     uint8_t          on_high;        // 1 if "on" is HIGH, 0 if "on" is LOW
     uint8_t          on;             // Current state (0 = off, 1 = on)
     uint8_t          is_latching;    // 1 if latching relay, 0 if normal relay
+    uint8_t          pinned_on;      // 1 = output stays ON; `on` only tracks logical state
     hal_task_t       latching_task;  // Task to clear pulse for latching relays
     relay_callback_t on_change;      // Optional callback for state change
     void *           callback_param; // Parameter passed to callback
@@ -45,5 +46,12 @@ void relay_off(relay_t *relay);
  * @return     none
  */
 void relay_toggle(relay_t *relay);
+
+/**
+ * @brief      Pin the physical output ON (or release it).
+ *             While pinned, relay_on/off/toggle only change the logical `on`
+ *             state (and fire on_change); the output is not driven.
+ */
+void relay_set_pinned_on(relay_t *relay, uint8_t pinned);
 
 #endif

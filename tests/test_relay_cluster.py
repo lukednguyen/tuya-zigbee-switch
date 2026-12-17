@@ -1,9 +1,10 @@
+import os
 from typing import Iterator
 
 import pytest
 
 from tests.client import StubProc
-from tests.conftest import Device, RelayButtonPair
+from tests.conftest import Device, RelayButtonPair, wait_for
 from tests.test_network_join import (
     HAL_ZIGBEE_NETWORK_JOINED,
     HAL_ZIGBEE_NETWORK_NOT_JOINED,
@@ -354,3 +355,115 @@ def test_relay_cluster_startup_attr(
 
         assert device.zcl_relay_get(endpoint) == ("1" if after_state else "0")
         assert device.get_gpio("B0") == after_state
+
+
+ZCL_ATTR_ONOFF_OUTPUT_POLICY = 0xFF03
+
+
+def test_output_policy_always_on_keeps_pin_and_drives_indicator(
+    indicator_device: Device,
+) -> None:
+    relay_endpoint = 2
+    indicator_device.write_zigbee_attr(
+        relay_endpoint,
+        ZCL_CLUSTER_ON_OFF,
+        ZCL_ATTR_ONOFF_INDICATOR_MODE,
+        ZCL_ONOFF_INDICATOR_MODE_SAME,
+    )
+    indicator_device.write_zigbee_attr(
+        relay_endpoint, ZCL_CLUSTER_ON_OFF, ZCL_ATTR_ONOFF_OUTPUT_POLICY, 1
+    )
+    # Pinned: output is ON even though logical state is still off
+    assert indicator_device.get_gpio("B0")
+
+    indicator_device.zcl_relay_off(relay_endpoint)
+    assert indicator_device.get_gpio("B0")  # bulb keeps power
+    assert not indicator_device.get_gpio("A1")  # indicator follows logical off
+
+    indicator_device.zcl_relay_on(relay_endpoint)
+    assert indicator_device.get_gpio("B0")
+    assert indicator_device.get_gpio("A1")
+
+    # Release the pin: output follows the logical state again
+    indicator_device.zcl_relay_off(relay_endpoint)
+    indicator_device.write_zigbee_attr(
+        relay_endpoint, ZCL_CLUSTER_ON_OFF, ZCL_ATTR_ONOFF_OUTPUT_POLICY, 0
+    )
+    assert not indicator_device.get_gpio("B0")
+
+
+def test_output_policy_always_on_preserved_after_reboot() -> None:
+    device_config = "A;B;RB0;IB1;"
+    endpoint = 1
+
+    with StubProc(device_config=device_config) as proc:
+        device = Device(proc)
+        device.write_zigbee_attr(
+            endpoint, ZCL_CLUSTER_ON_OFF, ZCL_ATTR_ONOFF_OUTPUT_POLICY, 1
+        )
+
+    # After a restart the output must be ON from boot, while the logical state
+    # can still be switched off without cutting the output.
+    with StubProc(device_config=device_config) as proc:
+        device = Device(proc)
+        assert device.get_gpio("B0")
+        assert (
+            device.read_zigbee_attr(
+                endpoint, ZCL_CLUSTER_ON_OFF, ZCL_ATTR_ONOFF_OUTPUT_POLICY
+            )
+            == "1"
+        )
+        device.zcl_relay_off(endpoint)
+        assert device.get_gpio("B0")
+
+
+def test_output_policy_defaults_to_follow_state() -> None:
+    with StubProc(device_config="A;B;RB0;IB1;") as proc:
+        device = Device(proc)
+        assert (
+            device.read_zigbee_attr(1, ZCL_CLUSTER_ON_OFF, ZCL_ATTR_ONOFF_OUTPUT_POLICY)
+            == "0"
+        )
+        device.zcl_relay_on(1)
+        assert device.get_gpio("B0")
+        device.zcl_relay_off(1)
+        assert not device.get_gpio("B0")
+
+
+def test_output_policy_always_on_latching_relay_ignores_logical_off() -> None:
+    device_config = "A;B;RB0C0;IB1;"
+    endpoint = 1
+
+    with StubProc(device_config=device_config) as proc:
+        device = Device(proc)
+        device.write_zigbee_attr(
+            endpoint, ZCL_CLUSTER_ON_OFF, ZCL_ATTR_ONOFF_OUTPUT_POLICY, 1
+        )
+        wait_for(lambda: device.get_gpio("B0") is True)
+        for _ in range(1000):
+            if not device.get_gpio("B0"):
+                break
+            device.step_time(1)
+        assert not device.get_gpio("B0")
+
+        device.zcl_relay_off(endpoint)
+        assert not device.get_gpio("B0")  # no pulse while pinned
+        assert not device.get_gpio("C0")
+        assert not device.get_gpio("B1")  # indicator follows logical off
+
+
+def test_output_policy_invalid_nvm_value_defaults_to_follow_state() -> None:
+    # NV item 40 (relay 0 output policy) holds an out-of-range value
+    nvm_dir = "./stub_nvm_data"
+    os.makedirs(nvm_dir, exist_ok=True)
+    with open(f"{nvm_dir}/item_28.bin", "wb") as f:
+        f.write(bytes([7]))
+
+    with StubProc(device_config="A;B;RB0;IB1;") as proc:
+        device = Device(proc)
+        assert (
+            device.read_zigbee_attr(1, ZCL_CLUSTER_ON_OFF, ZCL_ATTR_ONOFF_OUTPUT_POLICY)
+            == "0"
+        )
+        device.zcl_relay_off(1)
+        assert not device.get_gpio("B0")

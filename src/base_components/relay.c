@@ -105,6 +105,15 @@ void relay_init(relay_t *relay) {
             hal_tasks_init(&pulse_delay_task);
         }
     }
+
+    // relay_init can run after the output policy was loaded from NVM
+    if (relay->pinned_on) {
+        if (!relay->is_latching) {
+            hal_gpio_write(relay->pin, relay->on_high);
+        } else {
+            relay_start_latching_pulse(relay, 1);
+        }
+    }
 }
 
 void relay_on(relay_t *relay) {
@@ -114,7 +123,9 @@ void relay_on(relay_t *relay) {
     printf("relay_on\r\n");
 
     relay->on = 1;
-    if (!relay->is_latching) {
+    if (relay->pinned_on) {
+        // Output is pinned ON: only the logical state changes
+    } else if (!relay->is_latching) {
         // Normal relay: drive continuously
         hal_gpio_write(relay->pin, relay->on_high);
     } else {
@@ -134,7 +145,9 @@ void relay_off(relay_t *relay) {
     printf("relay_off\r\n");
 
     relay->on = 0;
-    if (!relay->is_latching) {
+    if (relay->pinned_on) {
+        // Output is pinned ON: only the logical state changes
+    } else if (!relay->is_latching) {
         // Normal relay:  drive continuously
         hal_gpio_write(relay->pin, !relay->on_high);
     } else {
@@ -157,5 +170,24 @@ void relay_toggle(relay_t *relay) {
         relay_off(relay);
     } else {
         relay_on(relay);
+    }
+}
+
+void relay_set_pinned_on(relay_t *relay, uint8_t pinned) {
+    if (relay == NULL) {
+        return;
+    }
+    pinned = pinned ? 1 : 0;
+    if (relay->pinned_on == pinned) {
+        return;
+    }
+    relay->pinned_on = pinned;
+
+    // Bring the physical output in line with the new policy
+    uint8_t out_on = relay->pinned_on ? 1 : relay->on;
+    if (!relay->is_latching) {
+        hal_gpio_write(relay->pin, out_on ? relay->on_high : !relay->on_high);
+    } else {
+        relay_start_latching_pulse(relay, out_on);
     }
 }

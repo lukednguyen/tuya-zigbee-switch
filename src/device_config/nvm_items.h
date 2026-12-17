@@ -28,4 +28,8 @@
 #define NV_ITEM_MULTI_PRESS_RESET_COUNT    33
 #define NV_ITEM_POLL_CONTROL_CONFIG        34
 
+// Relay output policy, one item per relay (zero indexed): 40..44.
+// Kept separate from NV_ITEM_RELAY_CLUSTER_DATA so existing data stays valid.
+#define NV_ITEM_RELAY_OUTPUT_POLICY(relay_idx)    (40 + (relay_idx))
+
 #endif /* DEVICE_CONFIG_NVM_ITEMS_H_ */

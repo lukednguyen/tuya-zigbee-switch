@@ -58,11 +58,15 @@
 
 // OnOff cluster
 
-#define ZCL_ATTR_ONOFF                    0x0000
-#define ZCL_ATTR_START_UP_ONOFF           0x4003
+#define ZCL_ATTR_ONOFF                          0x0000
+#define ZCL_ATTR_START_UP_ONOFF                 0x4003
 
-#define ZCL_ATTR_ONOFF_INDICATOR_MODE     0xff01
-#define ZCL_ATTR_ONOFF_INDICATOR_STATE    0xff02
+#define ZCL_ATTR_ONOFF_INDICATOR_MODE           0xff01
+#define ZCL_ATTR_ONOFF_INDICATOR_STATE          0xff02
+#define ZCL_ATTR_ONOFF_OUTPUT_POLICY            0xff03
+
+#define ZCL_ONOFF_OUTPUT_POLICY_FOLLOW_STATE    0x00
+#define ZCL_ONOFF_OUTPUT_POLICY_ALWAYS_ON       0x01
 
 // OnOff configuration cluster
 
