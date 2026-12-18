@@ -6303,7 +6303,7 @@ SWITCH_TUYA_YMNHY6PM_TS0002:
   firmware_image_type: 47119
   build: yes
   status: in_progress
-  info: Test entry for relay output_policy
+  info: Test entry for relay load_mode
   threads: null
   store: null
 SWITCH_TUYA_TOUCH_TS0003:

@@ -14,8 +14,8 @@ Please describe what you are working on, under ## Upcoming
 
 - **Indicator LED endpoints** (`EI;` config option): each indicator LED gets its own `OnOff` endpoint
   that groups and binds can control without touching the relay. See [endpoints.md](/docs/usage/endpoints.md).
-- **Relay output policy** (`0xff03`): with `always_on` the physical relay output stays on while the logical
-  relay state (and the `sync`/`flipped` indicator) keeps following commands. Stored in NVM.
+- **Load mode** (`0xff03`): `smart_bulb` keeps the physical relay output ON while the logical state (and the
+  `sync`/`flipped` indicator) follows commands, for bulbs powered through the relay. Z2M: `<relay>_load_mode` = `normal` / `smart_bulb`. Stored in NVM.
 - **LED modes** (`0xff01`): one mode setting per relay LED with `sync`, `flipped`, `detached`, `always_on`
   and `always_off`. The LED endpoint's `On`/`Off` commands now act only in `detached` mode and no longer switch the mode.
   Wire values 0-2 are unchanged; the Z2M mode names are now `sync`/`flipped`/`detached` (was `same`/`opposite`/`manual`),

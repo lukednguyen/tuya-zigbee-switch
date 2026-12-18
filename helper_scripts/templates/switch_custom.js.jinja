@@ -124,17 +124,17 @@ const romasku = {
             lookup: { sync: 0, flipped: 1, detached: 2, always_on: 3, always_off: 4 },
             cluster: "genOnOff",
             attribute: { ID: 0xff01, type: 0x30 }, // Enum8
-            description: "LED mode: sync with relay, flipped, detached (use the LED endpoint switch), always_on, always_off",
+            description: "Indicator LED: sync follows the relay state, flipped is the inverse, detached is driven by the LED endpoint, always_on / always_off fixed.",
             entityCategory: "config",
         }),
-    relayOutputPolicy: (name, endpointName) =>
+    relayLoadMode: (name, endpointName) =>
         enumLookup({
             name,
             endpointName,
-            lookup: { follow_state: 0, always_on: 1 },
+            lookup: { normal: 0, smart_bulb: 1 },
             cluster: "genOnOff",
             attribute: { ID: 0xff03, type: 0x30 }, // Enum8
-            description: "Physical relay output: follow the logical state, or stay ON (the logical state then only drives the indicator LED)",
+            description: "Normal: relay output follows the state. Smart bulb: relay output stays ON so a smart bulb stays powered; the state only drives the indicator LED. Use this when a bulb is wired through the relay.",
             entityCategory: "config",
         }),
     batteryPercentage: () => {
@@ -481,8 +481,8 @@ const definitions = [
             onOff({ endpointNames: ["{{device.relayNames[gang_index]}}"] }),
             {% endif %}
             {% if gang_index < (device.relayIndicatorNames | length) %}
+            romasku.relayLoadMode("{{device.relayIndicatorNames[gang_index]}}_load_mode", "{{device.relayIndicatorNames[gang_index]}}"),
             romasku.relayIndicatorMode("{{device.relayIndicatorNames[gang_index]}}_indicator_mode", "{{device.relayIndicatorNames[gang_index]}}"),
-            romasku.relayOutputPolicy("{{device.relayIndicatorNames[gang_index]}}_output_policy", "{{device.relayIndicatorNames[gang_index]}}"),
             {% endif %}
             {% if gang_index < (device.indicatorEndpointNames | length) %}
             // Indicator LED endpoints: groups/binds can drive the LED without the relay
