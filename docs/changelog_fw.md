@@ -8,6 +8,15 @@ Please describe what you are working on, under ## Upcoming
 
 ------------------------------------------------------->
 
+## Upcoming
+
+### Features
+
+- **Indicator LED endpoints** (`EI;` config option): each indicator LED gets its own `OnOff` endpoint
+  that groups and binds can control without touching the relay. See [endpoints.md](/docs/usage/endpoints.md).
+- **Relay output policy** (`0xff03`): with `always_on` the physical relay output stays on while the logical
+  relay state (and the `same`/`opposite` indicator) keeps following commands. Stored in NVM.
+
 ## 1.1.3
 
 ### Features

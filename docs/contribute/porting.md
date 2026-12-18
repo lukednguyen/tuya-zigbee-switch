@@ -112,6 +112,7 @@ Additional options:
 | **`BT<pin>`** | Battery mode                | • Enables battery-powered behavior <br> • Adds battery measurement/reporting using the selected ADC pin |
 | **`LP<N>`**   | Latching pulses duration    | • Set Latching pulse duration in ms for latching relays <br> • Example: `LP50` reduces latching pulse duration to 50ms (default 100ms) |
 | **`PD<N>`**  | Pulse delay                  | • Set delay between latching pulses. <br> • Example: `PD500` increases delay between pulses to 500ms (by default equals to pulse duration) |
+| **`EI`**     | Indicator LED endpoints      | • Gives each indicator LED (`I`) its own On/Off endpoint, numbered after all other endpoints <br> • Lets groups/binds drive the LED without touching the relay, see [endpoints.md](../usage/endpoints.md) <br> • Ignored when the device would exceed 8 endpoints |
 
 ## Build and install
 

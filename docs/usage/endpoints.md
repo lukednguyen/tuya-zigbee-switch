@@ -17,6 +17,20 @@ Here is an example table:
 | ...      | OnOff server | ...                                                                                          |
 | 2N       | OnOff server | Controls Relay N state. Add to a group or bind it with another device to control the relay.  |
 
+### Indicator LED endpoints (optional)
+
+Devices with an indicator LED per relay can give each LED its own `OnOff` server endpoint by adding the `EI;` option to the config string ([porting.md](../contribute/porting.md)). These endpoints come **after** all other endpoints, so the numbering above does not change. For a 2-gang module with two indicator LEDs, endpoints `2N+1` and `2N+2` are the LEDs of relay 1 and relay 2.
+
+| Endpoint | Clusters     | Description                                                                                                           |
+|----------|--------------|-----------------------------------------------------------------------------------------------------------------------|
+| 2N+1     | OnOff server | Controls indicator LED 1 only. Add to a group with a smart bulb to make the LED follow the group.                      |
+| ...      | OnOff server | ...                                                                                                                   |
+| 2N+N     | OnOff server | Controls indicator LED N only.                                                                                        |
+
+Commands sent to an LED endpoint never change the relay. The first command switches the relay's indicator mode to `manual`, so the LED stops following the relay. The `OnOff` attribute of the endpoint always reports the LED state. The LED state is not stored across reboots, only the indicator mode is.
+
+This is useful when a smart bulb is powered through the relay: set the relay mode of the button to `detached`, put the bulb and the LED endpoint in the same group, and bind the button to that group.
+
 ## Usage Examples
 
 ### Controlling a Smart Bulb

@@ -17,6 +17,7 @@ typedef struct {
     led_t *              indicator_led;
     uint8_t              indicator_state;
     uint8_t              output_policy;
+    uint8_t              led_endpoint; // 0 if the LED has no endpoint of its own
 } zigbee_relay_cluster;
 
 void relay_cluster_add_to_endpoint(zigbee_relay_cluster *cluster,
@@ -27,6 +28,12 @@ void relay_cluster_off(zigbee_relay_cluster *cluster);
 void relay_cluster_toggle(zigbee_relay_cluster *cluster);
 
 void relay_cluster_report(zigbee_relay_cluster *cluster);
+
+/**
+ * Set the indicator LED from its dedicated endpoint. Switches the LED to
+ * manual mode (so it no longer follows the relay) and updates it.
+ */
+void relay_cluster_set_indicator(zigbee_relay_cluster *cluster, uint8_t state);
 
 void update_relay_clusters();
 

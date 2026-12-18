@@ -7,6 +7,7 @@
 #include "zigbee/cover_cluster.h"
 #include "zigbee/cover_switch_cluster.h"
 #include "zigbee/group_cluster.h"
+#include "zigbee/indicator_cluster.h"
 #include "zigbee/relay_cluster.h"
 #include "zigbee/poll_control_cluster.h"
 #include "zigbee/switch_cluster.h"
@@ -65,6 +66,13 @@ uint8_t cover_clusters_cnt = 0;
 hal_zigbee_cluster  clusters[32];
 hal_zigbee_endpoint endpoints[10];
 
+zigbee_indicator_cluster indicator_clusters[4];
+uint8_t indicator_clusters_cnt      = 0;
+bool    indicator_endpoints_enabled = false;
+
+// Telink HAL limit (MAX_ENDPOINTS); LED endpoints are only added if they fit
+#define MAX_TOTAL_ENDPOINTS_WITH_LEDS    8
+
 uint16_t relay_pulse_ms = 100;
 uint16_t pulse_delay_ms = (uint16_t)-1;
 
@@ -116,7 +124,11 @@ void parse_config() {
     char *   entry;
     for (entry = extract_next_entry(&cursor); *entry != '\0';
          entry = extract_next_entry(&cursor)) {
-        if (entry[0] == 'P' && entry[1] == 'D') {
+        if (entry[0] == 'E' && entry[1] == 'I') {
+            // EI gives every indicator LED its own On/Off endpoint (see
+            // indicator_cluster.h), numbered after all other endpoints.
+            indicator_endpoints_enabled = true;
+        } else if (entry[0] == 'P' && entry[1] == 'D') {
             // PD<N> sets the relays pulse delay in milliseconds.
             pulse_delay_ms = (uint16_t)parse_int(entry + 2);
         } else if (entry[0] == 'L' && entry[1] == 'P') {
@@ -305,6 +317,24 @@ void parse_config() {
     uint8_t total_endpoints = switch_clusters_cnt + relay_clusters_cnt +
                               cover_switch_clusters_cnt + cover_clusters_cnt;
 
+    // Optional (EI option): one extra On/Off endpoint per indicator LED, after
+    // all other endpoints so the existing endpoint numbering does not change.
+    // Skipped for devices that would run out of endpoints.
+    uint8_t indicator_base = total_endpoints;
+    indicator_clusters_cnt = 0;
+    for (int index = 0; index < relay_clusters_cnt; index++) {
+        if (!indicator_endpoints_enabled ||
+            relay_clusters[index].indicator_led == NULL) {
+            continue;
+        }
+        if (total_endpoints + indicator_clusters_cnt + 1 >
+            MAX_TOTAL_ENDPOINTS_WITH_LEDS) {
+            break;
+        }
+        indicator_clusters_cnt++;
+    }
+    total_endpoints += indicator_clusters_cnt;
+
     hal_zigbee_cluster *cluster_ptr = clusters;
 
     for (int index = 0; index < switch_clusters_cnt; index++) {
@@ -386,6 +416,25 @@ void parse_config() {
         }
         cover_cluster_add_to_endpoint(&cover_clusters[index],
                                       &endpoints[cover_base + index]);
+    }
+
+    // The indicator LED endpoints
+    {
+        uint8_t led_index = 0;
+        for (int index = 0; index < relay_clusters_cnt &&
+             led_index < indicator_clusters_cnt; index++) {
+            if (relay_clusters[index].indicator_led == NULL) {
+                continue;
+            }
+            uint8_t ep = indicator_base + led_index;
+            cluster_ptr           += endpoints[ep - 1].cluster_count;
+            endpoints[ep].clusters = cluster_ptr;
+            indicator_cluster_add_to_endpoint(&indicator_clusters[led_index],
+                                              &relay_clusters[index],
+                                              &endpoints[ep]);
+            group_cluster_add_to_endpoint(&group_cluster, &endpoints[ep]);
+            led_index++;
+        }
     }
 
     hal_zigbee_init(endpoints, total_endpoints);

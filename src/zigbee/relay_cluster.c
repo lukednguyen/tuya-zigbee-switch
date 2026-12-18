@@ -42,6 +42,9 @@ zigbee_relay_cluster *relay_cluster_by_endpoint[10];
 
 void relay_cluster_callback_attr_write_trampoline(uint8_t endpoint,
                                                   uint16_t attribute_id) {
+    if (relay_cluster_by_endpoint[endpoint] == NULL) {
+        return; // e.g. an indicator LED endpoint, which has no writable attrs
+    }
     relay_cluster_on_write_attr(relay_cluster_by_endpoint[endpoint],
                                 attribute_id);
 }
@@ -184,6 +187,26 @@ void sync_indicator_led(zigbee_relay_cluster *cluster) {
 
     hal_zigbee_notify_attribute_changed(cluster->endpoint, ZCL_CLUSTER_ON_OFF,
                                         ZCL_ATTR_ONOFF_INDICATOR_STATE);
+    if (cluster->led_endpoint != 0) {
+        hal_zigbee_notify_attribute_changed(cluster->led_endpoint,
+                                            ZCL_CLUSTER_ON_OFF, ZCL_ATTR_ONOFF);
+    }
+}
+
+void relay_cluster_set_indicator(zigbee_relay_cluster *cluster, uint8_t state) {
+    if (cluster->indicator_led == NULL) {
+        return;
+    }
+    if (cluster->indicator_led_mode != ZCL_ONOFF_INDICATOR_MODE_MANUAL) {
+        // Commands to the LED endpoint mean the LED should be on its own.
+        // Only written when the mode actually changes, to spare the flash.
+        cluster->indicator_led_mode = ZCL_ONOFF_INDICATOR_MODE_MANUAL;
+        relay_cluster_store_attrs_to_nv(cluster);
+        hal_zigbee_notify_attribute_changed(cluster->endpoint, ZCL_CLUSTER_ON_OFF,
+                                            ZCL_ATTR_ONOFF_INDICATOR_MODE);
+    }
+    cluster->indicator_state = state ? 1 : 0;
+    sync_indicator_led(cluster);
 }
 
 void relay_cluster_on(zigbee_relay_cluster *cluster) {

@@ -45,8 +45,12 @@ if __name__ == "__main__":
         indicators_cnt = 0
         has_dedicated_net_led = False
         has_battery_cluster = False
+        has_indicator_endpoints = False
         for peripheral in peripherals:
             if peripheral == "M":
+                continue
+            if peripheral == "EI":
+                has_indicator_endpoints = True
                 continue
             if peripheral[:2] == "LP":
                 continue
@@ -109,6 +113,16 @@ if __name__ == "__main__":
         else:
             cover_names = [f"cover_{index}" for index in range(cover_cnt)]
 
+        # With the `EI` option: one extra On/Off endpoint per indicator LED,
+        # numbered after all other endpoints. Firmware adds them only while the
+        # endpoint total stays <= 8.
+        indicator_endpoint_names = []
+        total_endpoints = switch_cnt + relay_cnt + cover_switch_cnt + cover_cnt
+        for relay_name in relay_names[:indicators_cnt] if has_indicator_endpoints else []:
+            if total_endpoints + len(indicator_endpoint_names) + 1 > 8:
+                break
+            indicator_endpoint_names.append(relay_name.replace("relay", "indicator"))
+
         devices.append(
             {
                 "zb_models": [zb_model] + (device.get("old_zb_models") or []),
@@ -117,6 +131,7 @@ if __name__ == "__main__":
                 "switchNames": switch_names,
                 "relayNames": relay_names,
                 "relayIndicatorNames": relay_names[:indicators_cnt],
+                "indicatorEndpointNames": indicator_endpoint_names,
                 "coverSwitchNames": cover_switch_names,
                 "coverNames": cover_names,
                 "has_dedicated_net_led": has_dedicated_net_led,

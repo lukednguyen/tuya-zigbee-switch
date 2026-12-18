@@ -6294,7 +6294,7 @@ SWITCH_TUYA_YMNHY6PM_TS0002:
   tuya_module: ZT3L
   mcu_family: Telink
   mcu: TLSR8258
-  config_str: ymnhy6pm;TS0002-TB;SD2u;RD7;IB5i;SC4u;RC0;IC2i;M;
+  config_str: ymnhy6pm;TS0002-TB;SD2u;RD7;IB5i;SC4u;RC0;IC2i;M;EI;
   alt_config_str: null
   old_manufacturer_names: null
   old_zb_models: null
