@@ -123,9 +123,11 @@ class CustomBasicCluster(CustomCluster, Basic):
 
 
 class RelayIndicatorMode(t.enum8):
-    Same = 0x00
-    Opposite = 0x01
-    Manual = 0x02
+    Sync = 0x00
+    Flipped = 0x01
+    Detached = 0x02
+    AlwaysOn = 0x03
+    AlwaysOff = 0x04
 
 
 class OnOffWithIndicatorCluster(CustomCluster, OnOff):

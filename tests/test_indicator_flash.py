@@ -11,7 +11,7 @@ from tests.zcl_consts import (
     ZCL_ATTR_ONOFF_INDICATOR_MODE,
     ZCL_CLUSTER_ON_OFF,
     ZCL_ONOFF_CONFIGURATION_RELAY_MODE_DETACHED,
-    ZCL_ONOFF_INDICATOR_MODE_SAME,
+    ZCL_ONOFF_INDICATOR_MODE_SYNC,
 )
 
 
@@ -29,7 +29,7 @@ def test_no_flash_when_relay_attached(indicator_device: Device) -> None:
 
     indicator_device.write_zigbee_attr(
         relay_ep, ZCL_CLUSTER_ON_OFF, ZCL_ATTR_ONOFF_INDICATOR_MODE,
-        ZCL_ONOFF_INDICATOR_MODE_SAME,
+        ZCL_ONOFF_INDICATOR_MODE_SYNC,
     )
     # Turn relay ON via button press (toggle mode: press=ON, release=OFF)
     indicator_device.press_button("A0")
@@ -51,7 +51,7 @@ def test_flash_in_detached_mode(indicator_device: Device) -> None:
 
     indicator_device.write_zigbee_attr(
         relay_ep, ZCL_CLUSTER_ON_OFF, ZCL_ATTR_ONOFF_INDICATOR_MODE,
-        ZCL_ONOFF_INDICATOR_MODE_SAME,
+        ZCL_ONOFF_INDICATOR_MODE_SYNC,
     )
     # Detach relay from button
     indicator_device.zcl_switch_relay_mode_set(1, ZCL_ONOFF_CONFIGURATION_RELAY_MODE_DETACHED)

@@ -121,22 +121,10 @@ const romasku = {
         enumLookup({
             name,
             endpointName,
-            lookup: { same: 0, opposite: 1, manual: 2 },
+            lookup: { sync: 0, flipped: 1, detached: 2, always_on: 3, always_off: 4 },
             cluster: "genOnOff",
             attribute: { ID: 0xff01, type: 0x30 }, // Enum8
-            description: "Mode for the relay indicator LED",
-            entityCategory: "config",
-        }),
-    relayIndicator: (name, endpointName) =>
-        binary({
-            name,
-            endpointName,
-            valueOn: ["ON", 1],
-            valueOff: ["OFF", 0],
-            cluster: "genOnOff",
-            attribute: {ID: 0xff02, type: 0x10},  // Boolean
-            description: "State of the relay indicator LED",
-            access: "ALL",
+            description: "LED mode: sync with relay, flipped, detached (use the LED endpoint switch), always_on, always_off",
             entityCategory: "config",
         }),
     relayOutputPolicy: (name, endpointName) =>
@@ -493,7 +481,6 @@ const definitions = [
             {% endfor %}
             {% for relayName in device.relayIndicatorNames %}
             romasku.relayIndicatorMode("{{relayName}}_indicator_mode", "{{relayName}}"),
-            romasku.relayIndicator("{{relayName}}_indicator", "{{relayName}}"),
             romasku.relayOutputPolicy("{{relayName}}_output_policy", "{{relayName}}"),
             {% endfor %}
             {% for coverName in device.coverNames %}

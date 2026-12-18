@@ -172,15 +172,12 @@ if __name__ == "__main__":
             relay_indicator_endpoints = list(range(switch_cnt + 1, switch_cnt + 1 + indicators_cnt))
             data[zb_manufacturer].append({
                 "modelNames": model_names,
-                "exposes": ["relayIndicatorMode", "relayIndicator"],
+                "exposes": ["relayIndicatorMode"],
                 "options": {
                     "customAttributes": {
                         "relayIndicatorMode": {"type": "enum", "clusterId": 0x0006, "attributeId": 0xff01, "dataType": 0x30, "action": True},
-                        "relayIndicator": {"type": "bool", "clusterId": 0x0006, "attributeId": 0xff02, "dataType": 0x10, "action": True,
-                                           "reporting": {"minInterval": 0, "maxInterval": 255, "valueChange": 1}},
                     },
-                    "relayIndicatorMode": {"type": "select", "enum": ["same", "opposite", "manual"]},
-                    "relayIndicator": {"type": "toggle"}
+                    "relayIndicatorMode": {"type": "select", "enum": ["sync", "flipped", "detached", "always_on", "always_off"]},
                 },
                 "endpointId": relay_indicator_endpoints
             })

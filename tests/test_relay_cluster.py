@@ -18,9 +18,11 @@ from tests.zcl_consts import (
     ZCL_CMD_ONOFF_OFF,
     ZCL_CMD_ONOFF_ON,
     ZCL_CMD_ONOFF_TOGGLE,
-    ZCL_ONOFF_INDICATOR_MODE_MANUAL,
-    ZCL_ONOFF_INDICATOR_MODE_OPPOSITE,
-    ZCL_ONOFF_INDICATOR_MODE_SAME,
+    ZCL_ONOFF_INDICATOR_MODE_ALWAYS_ON,
+    ZCL_ONOFF_INDICATOR_MODE_ALWAYS_OFF,
+    ZCL_ONOFF_INDICATOR_MODE_DETACHED,
+    ZCL_ONOFF_INDICATOR_MODE_FLIPPED,
+    ZCL_ONOFF_INDICATOR_MODE_SYNC,
     ZCL_START_UP_ONOFF_SET_ONOFF_TO_OFF,
     ZCL_START_UP_ONOFF_SET_ONOFF_TO_ON,
     ZCL_START_UP_ONOFF_SET_ONOFF_TO_PREVIOUS,
@@ -92,7 +94,7 @@ def test_indicator_mode_same(indicator_device: Device) -> None:
         relay_endpoint,
         ZCL_CLUSTER_ON_OFF,
         ZCL_ATTR_ONOFF_INDICATOR_MODE,
-        ZCL_ONOFF_INDICATOR_MODE_SAME,
+        ZCL_ONOFF_INDICATOR_MODE_SYNC,
     )
     indicator_device.zcl_relay_on(relay_endpoint)
     assert (
@@ -119,7 +121,7 @@ def test_indicator_mode_opposite(indicator_device: Device) -> None:
         relay_endpoint,
         ZCL_CLUSTER_ON_OFF,
         ZCL_ATTR_ONOFF_INDICATOR_MODE,
-        ZCL_ONOFF_INDICATOR_MODE_OPPOSITE,
+        ZCL_ONOFF_INDICATOR_MODE_FLIPPED,
     )
     indicator_device.zcl_relay_on(relay_endpoint)
     assert (
@@ -146,7 +148,7 @@ def test_indicator_mode_manual_does_not_change_state(indicator_device: Device) -
         relay_endpoint,
         ZCL_CLUSTER_ON_OFF,
         ZCL_ATTR_ONOFF_INDICATOR_MODE,
-        ZCL_ONOFF_INDICATOR_MODE_MANUAL,
+        ZCL_ONOFF_INDICATOR_MODE_DETACHED,
     )
     indicator_device.zcl_relay_on(relay_endpoint)
     assert (
@@ -173,7 +175,7 @@ def test_indicator_mode_manual_controlled(indicator_device: Device) -> None:
         relay_endpoint,
         ZCL_CLUSTER_ON_OFF,
         ZCL_ATTR_ONOFF_INDICATOR_MODE,
-        ZCL_ONOFF_INDICATOR_MODE_MANUAL,
+        ZCL_ONOFF_INDICATOR_MODE_DETACHED,
     )
     indicator_device.write_zigbee_attr(
         relay_endpoint,
@@ -191,6 +193,122 @@ def test_indicator_mode_manual_controlled(indicator_device: Device) -> None:
     assert not indicator_device.get_gpio("A1")
 
 
+def test_indicator_mode_always_on_ignores_relay(indicator_device: Device) -> None:
+    relay_endpoint = 2
+
+    indicator_device.write_zigbee_attr(
+        relay_endpoint,
+        ZCL_CLUSTER_ON_OFF,
+        ZCL_ATTR_ONOFF_INDICATOR_MODE,
+        ZCL_ONOFF_INDICATOR_MODE_ALWAYS_ON,
+    )
+    assert indicator_device.get_gpio("A1")
+    indicator_device.zcl_relay_off(relay_endpoint)
+    assert indicator_device.get_gpio("A1")
+    assert (
+        indicator_device.read_zigbee_attr(
+            relay_endpoint, ZCL_CLUSTER_ON_OFF, ZCL_ATTR_ONOFF_INDICATOR_STATE
+        )
+        == "1"
+    )
+
+
+def test_indicator_mode_always_off_ignores_relay(indicator_device: Device) -> None:
+    relay_endpoint = 2
+
+    indicator_device.write_zigbee_attr(
+        relay_endpoint,
+        ZCL_CLUSTER_ON_OFF,
+        ZCL_ATTR_ONOFF_INDICATOR_MODE,
+        ZCL_ONOFF_INDICATOR_MODE_ALWAYS_OFF,
+    )
+    indicator_device.zcl_relay_on(relay_endpoint)
+    assert not indicator_device.get_gpio("A1")
+    assert (
+        indicator_device.read_zigbee_attr(
+            relay_endpoint, ZCL_CLUSTER_ON_OFF, ZCL_ATTR_ONOFF_INDICATOR_STATE
+        )
+        == "0"
+    )
+
+
+def test_switching_sync_to_detached_keeps_led_state(indicator_device: Device) -> None:
+    relay_endpoint = 2
+
+    indicator_device.zcl_relay_on(relay_endpoint)
+    assert indicator_device.get_gpio("A1")
+    indicator_device.write_zigbee_attr(
+        relay_endpoint,
+        ZCL_CLUSTER_ON_OFF,
+        ZCL_ATTR_ONOFF_INDICATOR_MODE,
+        ZCL_ONOFF_INDICATOR_MODE_DETACHED,
+    )
+    assert indicator_device.get_gpio("A1")
+    indicator_device.zcl_relay_off(relay_endpoint)
+    assert indicator_device.get_gpio("A1")
+
+
+def test_switching_detached_to_always_on(indicator_device: Device) -> None:
+    relay_endpoint = 2
+
+    indicator_device.write_zigbee_attr(
+        relay_endpoint,
+        ZCL_CLUSTER_ON_OFF,
+        ZCL_ATTR_ONOFF_INDICATOR_MODE,
+        ZCL_ONOFF_INDICATOR_MODE_DETACHED,
+    )
+    assert not indicator_device.get_gpio("A1")
+    indicator_device.write_zigbee_attr(
+        relay_endpoint,
+        ZCL_CLUSTER_ON_OFF,
+        ZCL_ATTR_ONOFF_INDICATOR_MODE,
+        ZCL_ONOFF_INDICATOR_MODE_ALWAYS_ON,
+    )
+    assert indicator_device.get_gpio("A1")
+
+
+def test_invalid_indicator_mode_loads_as_sync_after_reboot() -> None:
+    device_config = "A;B;RB0;IB1;"
+    endpoint = 1
+
+    with StubProc(device_config=device_config) as proc:
+        device = Device(proc)
+        device.write_zigbee_attr(
+            endpoint,
+            ZCL_CLUSTER_ON_OFF,
+            ZCL_ATTR_ONOFF_INDICATOR_MODE,
+            7,
+        )
+
+    with StubProc(device_config=device_config) as proc:
+        device = Device(proc)
+        assert device.read_zigbee_attr(
+            endpoint, ZCL_CLUSTER_ON_OFF, ZCL_ATTR_ONOFF_INDICATOR_MODE
+        ) == str(ZCL_ONOFF_INDICATOR_MODE_SYNC)
+        device.zcl_relay_on(1)
+        assert device.get_gpio("B1")
+
+
+def test_always_on_indicator_mode_preserved_after_reboot() -> None:
+    device_config = "A;B;RB0;IB1;"
+    endpoint = 1
+
+    with StubProc(device_config=device_config) as proc:
+        device = Device(proc)
+        device.write_zigbee_attr(
+            endpoint,
+            ZCL_CLUSTER_ON_OFF,
+            ZCL_ATTR_ONOFF_INDICATOR_MODE,
+            ZCL_ONOFF_INDICATOR_MODE_ALWAYS_ON,
+        )
+
+    with StubProc(device_config=device_config) as proc:
+        device = Device(proc)
+        assert device.get_gpio("B1")
+        device.zcl_relay_off(endpoint)
+        assert device.get_gpio("B1")
+
+
 def _toggle_network(indicator_device: Device) -> None:
     indicator_device.set_network(HAL_ZIGBEE_NETWORK_NOT_JOINED)
     indicator_device.step_time(500)
@@ -205,7 +323,7 @@ def test_indicator_mode_restored_after_network_loss(indicator_device: Device) ->
         relay_endpoint,
         ZCL_CLUSTER_ON_OFF,
         ZCL_ATTR_ONOFF_INDICATOR_MODE,
-        ZCL_ONOFF_INDICATOR_MODE_SAME,
+        ZCL_ONOFF_INDICATOR_MODE_SYNC,
     )
     indicator_device.zcl_relay_on(relay_endpoint)
 
@@ -241,7 +359,7 @@ def test_indicator_mode_restored_after_network_loss_manual(
         relay_endpoint,
         ZCL_CLUSTER_ON_OFF,
         ZCL_ATTR_ONOFF_INDICATOR_MODE,
-        ZCL_ONOFF_INDICATOR_MODE_MANUAL,
+        ZCL_ONOFF_INDICATOR_MODE_DETACHED,
     )
     indicator_device.write_zigbee_attr(
         relay_endpoint,
@@ -296,7 +414,7 @@ def test_manual_indicator_preserver_after_reboot(indicator_state: bool) -> None:
             endpoint,
             ZCL_CLUSTER_ON_OFF,
             ZCL_ATTR_ONOFF_INDICATOR_MODE,
-            ZCL_ONOFF_INDICATOR_MODE_MANUAL,
+            ZCL_ONOFF_INDICATOR_MODE_DETACHED,
         )
         device.write_zigbee_attr(
             endpoint,
@@ -368,7 +486,7 @@ def test_output_policy_always_on_keeps_pin_and_drives_indicator(
         relay_endpoint,
         ZCL_CLUSTER_ON_OFF,
         ZCL_ATTR_ONOFF_INDICATOR_MODE,
-        ZCL_ONOFF_INDICATOR_MODE_SAME,
+        ZCL_ONOFF_INDICATOR_MODE_SYNC,
     )
     indicator_device.write_zigbee_attr(
         relay_endpoint, ZCL_CLUSTER_ON_OFF, ZCL_ATTR_ONOFF_OUTPUT_POLICY, 1

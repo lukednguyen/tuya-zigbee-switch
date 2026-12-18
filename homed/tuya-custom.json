@@ -1905,8 +1905,7 @@
         "DEV-ZTU2"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -1916,30 +1915,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -2180,8 +2166,7 @@
         "TS011F-TD"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -2191,30 +2176,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -23613,8 +23585,7 @@
         "TS011F-BS-PM"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -23624,30 +23595,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -23888,8 +23846,7 @@
         "TS011F-BS-PM-1"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -23899,30 +23856,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -24163,8 +24107,7 @@
         "TS011F-BS-PM-2"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -24174,30 +24117,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -24438,8 +24368,7 @@
         "TS011F-BS"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -24449,30 +24378,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -24718,8 +24634,7 @@
         "TS011F-MG"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -24729,30 +24644,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -24983,8 +24885,7 @@
         "TS011F-MOES"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -24994,30 +24895,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -25247,8 +25135,7 @@
         "TS011F-TPM"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -25258,30 +25145,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -25511,8 +25385,7 @@
         "TS011F-AB-PM"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -25522,30 +25395,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -25775,8 +25635,7 @@
         "TS0001-LK"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -25786,30 +25645,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -26039,8 +25885,7 @@
         "TS011F-LIDL-PM"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -26050,30 +25895,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -26264,8 +26096,7 @@
         "TS0001-HB"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -26275,30 +26106,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -26489,8 +26307,7 @@
         "TS0041-IH"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -26500,30 +26317,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -26714,8 +26518,7 @@
         "TS004F-LIDL"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -26725,30 +26528,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -26939,8 +26729,7 @@
         "TS0041-MA"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -26950,30 +26739,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -27166,8 +26942,7 @@
         "TS0042-MA"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -27177,30 +26952,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -27396,8 +27158,7 @@
         "TS0043-MA"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -27407,30 +27168,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -27623,8 +27371,7 @@
         "TS0041-TB"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -27634,30 +27381,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -27848,8 +27582,7 @@
         "TS0041-TB2"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -27859,30 +27592,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -28073,8 +27793,7 @@
         "TS0041-MOES"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -28084,30 +27803,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -28300,8 +28006,7 @@
         "TS0042-MOES"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -28311,30 +28016,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -28530,8 +28222,7 @@
         "TS0043-MOES"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -28541,30 +28232,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -28761,8 +28439,7 @@
         "TS0043-MB"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -28772,30 +28449,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -28990,8 +28654,7 @@
         "TLSR82xx-2G"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -29001,30 +28664,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -29216,8 +28866,7 @@
         "TS004F-Loginovo"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -29227,30 +28876,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -30446,8 +30082,7 @@
         "TS0001-BS-T"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -30457,30 +30092,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -30731,8 +30353,7 @@
         "TS0002-BS-1"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -30742,30 +30363,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -31250,8 +30858,7 @@
         "BSLR1"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -31261,30 +30868,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -31540,8 +31134,7 @@
         "Bseed-2-gang-2-ED"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -31551,30 +31144,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -31831,8 +31411,7 @@
         "TS0013-2-BS"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -31842,30 +31421,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -33062,8 +32628,7 @@
         "TS0001-CUS-T"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -33073,30 +32638,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -33337,8 +32889,7 @@
         "TS0001-BS12"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -33348,30 +32899,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -33617,8 +33155,7 @@
         "TS0002-CUS-T"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -33628,30 +33165,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -33897,8 +33421,7 @@
         "TS0002-BS22"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -33908,30 +33431,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -34172,8 +33682,7 @@
         "TS0011-BS-T"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -34183,30 +33692,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -34457,8 +33953,7 @@
         "Bseed-2-gang-ED"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -34468,30 +33963,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -34738,8 +34220,7 @@
         "Bseed-2-gang-3"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -34749,30 +34230,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -35024,8 +34492,7 @@
         "TS0013-BS"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -35035,30 +34502,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -35301,8 +34755,7 @@
         "TS0726-1-BS"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -35312,30 +34765,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -35581,8 +35021,7 @@
         "TS0726-2-BS"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -35592,30 +35031,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -35867,8 +35293,7 @@
         "TS0726-3-BS"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -35878,30 +35303,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -36164,8 +35576,7 @@
         "TS0726-4-BS"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -36175,30 +35586,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -36442,8 +35840,7 @@
         "TS0726-1-BSL"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -36453,30 +35850,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -36722,8 +36106,7 @@
         "TS0726-2-BSL"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -36733,30 +36116,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -37008,8 +36378,7 @@
         "TS0726-3-BS"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -37019,30 +36388,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -37289,8 +36645,7 @@
         "Girier-4-gang"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -37300,30 +36655,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -37556,8 +36898,7 @@
         "TS0001-HBS"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -37567,30 +36908,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -39229,8 +38557,7 @@
         "LerLink-2-gang"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -39240,30 +38567,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -39504,8 +38818,7 @@
         "LerLink-3-gang"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -39515,30 +38828,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -39785,8 +39085,7 @@
         "LerLink-4-gang"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -39796,30 +39095,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -40163,8 +39449,7 @@
         "TS0011-MH"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -40174,30 +39459,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -40432,8 +39704,7 @@
         "TS0012-MH"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -40443,30 +39714,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -40707,8 +39965,7 @@
         "TS0013-MH"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -40718,30 +39975,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -40973,8 +40217,7 @@
         "TS0011-MHB"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -40984,30 +40227,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -41242,8 +40472,7 @@
         "TS0012-MHB"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -41253,30 +40482,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -41517,8 +40733,7 @@
         "TS0013-MHB"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -41528,30 +40743,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -41794,8 +40996,7 @@
         "TS0001-MIL"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -41805,30 +41006,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -42074,8 +41262,7 @@
         "TS0002-YBJ"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -42085,30 +41272,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -42358,8 +41532,7 @@
         "TS0003-YBJ"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -42369,30 +41542,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -42643,8 +41803,7 @@
         "TS0003-YBJ"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -42654,30 +41813,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -42935,8 +42081,7 @@
         "TS0004-MIL"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -42946,30 +42091,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -43207,8 +42339,7 @@
         "Moes-1-gang-ED"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -43218,30 +42349,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -43481,8 +42599,7 @@
         "Moes-2-gang-ED"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -43492,30 +42609,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -43761,8 +42865,7 @@
         "Moes-3-gang-ED"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -43772,30 +42875,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -44042,8 +43132,7 @@
         "MS4"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -44053,30 +43142,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -44324,8 +43400,7 @@
         "MS33"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -44335,30 +43410,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -44601,8 +43663,7 @@
         "ZTS-3W-CUSTOM"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -44612,30 +43673,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -44878,8 +43926,7 @@
         "TS0001-PST"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -44889,30 +43936,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -45158,8 +44192,7 @@
         "TS0002-PST"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -45169,30 +44202,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -45439,8 +44459,7 @@
         "T441"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -45450,30 +44469,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -45724,8 +44730,7 @@
         "T442"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -45735,30 +44740,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -46010,8 +45002,7 @@
         "TS0003-PS"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -46021,30 +45012,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -46276,8 +45254,7 @@
         "TS0011-RSH"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -46287,30 +45264,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -46545,8 +45509,7 @@
         "TS0012-RSH"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -46556,30 +45519,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -46810,8 +45760,7 @@
         "TS0001-TA"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -46821,30 +45770,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -47079,8 +46015,7 @@
         "TS0001-LS"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -47090,30 +46025,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -47348,8 +46270,7 @@
         "TS0002-TA"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -47359,30 +46280,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -47623,8 +46531,7 @@
         "TS0003-TA"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -47634,30 +46541,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -47899,8 +46793,7 @@
         "TS0003-TA1"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -47910,30 +46803,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -48180,8 +47060,7 @@
         "TS0004-TA"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -48191,30 +47070,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -48452,8 +47318,7 @@
         "TS0002-TB"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -48463,30 +47328,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -49195,8 +48047,7 @@
         "TS0002-TB"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -49206,30 +48057,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -49709,8 +48547,7 @@
         "Zemi-2-gang-ED"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -49720,30 +48557,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -49974,8 +48798,7 @@
         "TS0011-ZS"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -49985,30 +48808,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [
@@ -50243,8 +49053,7 @@
         "TS0012-ZS"
       ],
       "exposes": [
-        "relayIndicatorMode",
-        "relayIndicator"
+        "relayIndicatorMode"
       ],
       "options": {
         "customAttributes": {
@@ -50254,30 +49063,17 @@
             "attributeId": 65281,
             "dataType": 48,
             "action": true
-          },
-          "relayIndicator": {
-            "type": "bool",
-            "clusterId": 6,
-            "attributeId": 65282,
-            "dataType": 16,
-            "action": true,
-            "reporting": {
-              "minInterval": 0,
-              "maxInterval": 255,
-              "valueChange": 1
-            }
           }
         },
         "relayIndicatorMode": {
           "type": "select",
           "enum": [
-            "same",
-            "opposite",
-            "manual"
+            "sync",
+            "flipped",
+            "detached",
+            "always_on",
+            "always_off"
           ]
-        },
-        "relayIndicator": {
-          "type": "toggle"
         }
       },
       "endpointId": [

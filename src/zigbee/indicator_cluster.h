@@ -11,7 +11,7 @@
  *
  * Groups and binds can target this endpoint directly, so the LED can follow
  * commands (e.g. a group that also holds a smart bulb) without touching the
- * relay. Commands switch the LED to manual mode; its On/Off attribute always
+ * relay. Commands act only in detached mode; its On/Off attribute always
  * reports the LED state.
  */
 typedef struct {

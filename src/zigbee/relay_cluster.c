@@ -174,12 +174,21 @@ void sync_indicator_led(zigbee_relay_cluster *cluster) {
         return;
     }
 
-    if (cluster->indicator_led_mode != ZCL_ONOFF_INDICATOR_MODE_MANUAL) {
-        if (cluster->indicator_led_mode == ZCL_ONOFF_INDICATOR_MODE_SAME) {
-            cluster->indicator_state = cluster->relay->on;
-        } else {
-            cluster->indicator_state = !cluster->relay->on;
-        }
+    switch (cluster->indicator_led_mode) {
+    case ZCL_ONOFF_INDICATOR_MODE_SYNC:
+        cluster->indicator_state = cluster->relay->on;
+        break;
+    case ZCL_ONOFF_INDICATOR_MODE_FLIPPED:
+        cluster->indicator_state = !cluster->relay->on;
+        break;
+    case ZCL_ONOFF_INDICATOR_MODE_ALWAYS_ON:
+        cluster->indicator_state = 1;
+        break;
+    case ZCL_ONOFF_INDICATOR_MODE_ALWAYS_OFF:
+        cluster->indicator_state = 0;
+        break;
+    case ZCL_ONOFF_INDICATOR_MODE_DETACHED:
+        break; // LED state is set only by its endpoint
     }
 
     cluster->indicator_state ? led_on(cluster->indicator_led)
@@ -197,16 +206,13 @@ void relay_cluster_set_indicator(zigbee_relay_cluster *cluster, uint8_t state) {
     if (cluster->indicator_led == NULL) {
         return;
     }
-    if (cluster->indicator_led_mode != ZCL_ONOFF_INDICATOR_MODE_MANUAL) {
-        // Commands to the LED endpoint mean the LED should be on its own.
-        // Only written when the mode actually changes, to spare the flash.
-        cluster->indicator_led_mode = ZCL_ONOFF_INDICATOR_MODE_MANUAL;
-        relay_cluster_store_attrs_to_nv(cluster);
-        hal_zigbee_notify_attribute_changed(cluster->endpoint, ZCL_CLUSTER_ON_OFF,
-                                            ZCL_ATTR_ONOFF_INDICATOR_MODE);
+    if (cluster->indicator_led_mode != ZCL_ONOFF_INDICATOR_MODE_DETACHED) {
+        sync_indicator_led(cluster); // ignored outside detached mode; reports the real state
+        return;
     }
     cluster->indicator_state = state ? 1 : 0;
     sync_indicator_led(cluster);
+    relay_cluster_store_attrs_to_nv(cluster);
 }
 
 void relay_cluster_on(zigbee_relay_cluster *cluster) {
@@ -241,12 +247,7 @@ void relay_cluster_on_write_attr(zigbee_relay_cluster *cluster,
                             cluster->output_policy == ZCL_ONOFF_OUTPUT_POLICY_ALWAYS_ON);
         relay_cluster_store_output_policy(cluster);
     }
-    if (attribute_id == ZCL_ATTR_ONOFF_INDICATOR_STATE) {
-        sync_indicator_led(cluster);
-    }
-    if (cluster->indicator_led_mode != ZCL_ONOFF_INDICATOR_MODE_MANUAL) {
-        sync_indicator_led(cluster);
-    }
+    sync_indicator_led(cluster);
 
     relay_cluster_store_attrs_to_nv(cluster);
 }
@@ -284,6 +285,9 @@ void relay_cluster_load_attrs_from_nv(zigbee_relay_cluster *cluster) {
     cluster->startup_mode       = nv_config_buffer.startup_mode;
     cluster->indicator_led_mode = nv_config_buffer.indicator_led_mode;
     cluster->indicator_state    = nv_config_buffer.indicator_led_on;
+    if (cluster->indicator_led_mode > ZCL_ONOFF_INDICATOR_MODE_ALWAYS_OFF) {
+        cluster->indicator_led_mode = ZCL_ONOFF_INDICATOR_MODE_SYNC;
+    }
 }
 
 void relay_cluster_handle_startup_mode(zigbee_relay_cluster *cluster) {

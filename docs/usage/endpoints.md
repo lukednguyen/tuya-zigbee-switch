@@ -27,9 +27,9 @@ Devices with an indicator LED per relay can give each LED its own `OnOff` server
 | ...      | OnOff server | ...                                                                                                                   |
 | 2N+N     | OnOff server | Controls indicator LED N only.                                                                                        |
 
-Commands sent to an LED endpoint never change the relay. The first command switches the relay's indicator mode to `manual`, so the LED stops following the relay. The `OnOff` attribute of the endpoint always reports the LED state. The LED state is not stored across reboots, only the indicator mode is.
+Commands sent to an LED endpoint never change the relay. They act only when the relay's LED mode is `detached`; in any other mode they are ignored. The LED mode is one setting with five values: `sync` (follow the relay), `flipped` (opposite of the relay), `detached` (LED endpoint controls it), `always_on` and `always_off`. The `OnOff` attribute of the endpoint always reports the LED state. In `detached` mode the LED state is saved to NV and restored after reboot; in other modes the LED state is derived from the relay and the mode.
 
-This is useful when a smart bulb is powered through the relay: set the relay mode of the button to `detached`, put the bulb and the LED endpoint in the same group, and bind the button to that group.
+This is useful when a smart bulb is powered through the relay: set the relay mode of the button to `detached` and the LED mode to `detached`, put the bulb and the LED endpoint in the same group, and bind the button to that group.
 
 ## Usage Examples
 
