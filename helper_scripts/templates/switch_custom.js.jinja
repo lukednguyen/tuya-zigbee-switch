@@ -462,14 +462,10 @@ const definitions = [
             {% if device.has_dedicated_net_led %}
             romasku.networkIndicator("network_led", "{{first_endpoint}}"),
             {% endif%}
-            {% if device.relayNames %}
-            onOff({ endpointNames: {{device.relayNames | tojson }} }),
-            {% endif %}
-            {% if device.indicatorEndpointNames %}
-            // Indicator LED endpoints: groups/binds can drive the LED without the relay
-            onOff({ endpointNames: {{device.indicatorEndpointNames | tojson }}, powerOnBehavior: false }),
-            {% endif %}
-            {% for switchName in device.switchNames %}
+            {% set gang_count = [device.switchNames | length, device.relayNames | length, device.relayIndicatorNames | length, device.indicatorEndpointNames | length] | max %}
+            {% for gang_index in range(gang_count) %}
+            {% if gang_index < (device.switchNames | length) %}
+            {% set switchName = device.switchNames[gang_index] %}
             romasku.pressAction("{{switchName}}_press_action", "{{switchName}}"),
             romasku.switchMode("{{switchName}}_mode", "{{switchName}}"),
             romasku.switchAction("{{switchName}}_action_mode", "{{switchName}}"),
@@ -480,10 +476,18 @@ const definitions = [
             romasku.bindedMode("{{switchName}}_binded_mode", "{{switchName}}"),
             romasku.longPressDuration("{{switchName}}_long_press_duration", "{{switchName}}"),
             romasku.levelMoveRate("{{switchName}}_level_move_rate", "{{switchName}}"),
-            {% endfor %}
-            {% for relayName in device.relayIndicatorNames %}
-            romasku.relayIndicatorMode("{{relayName}}_indicator_mode", "{{relayName}}"),
-            romasku.relayOutputPolicy("{{relayName}}_output_policy", "{{relayName}}"),
+            {% endif %}
+            {% if gang_index < (device.relayNames | length) %}
+            onOff({ endpointNames: ["{{device.relayNames[gang_index]}}"] }),
+            {% endif %}
+            {% if gang_index < (device.relayIndicatorNames | length) %}
+            romasku.relayIndicatorMode("{{device.relayIndicatorNames[gang_index]}}_indicator_mode", "{{device.relayIndicatorNames[gang_index]}}"),
+            romasku.relayOutputPolicy("{{device.relayIndicatorNames[gang_index]}}_output_policy", "{{device.relayIndicatorNames[gang_index]}}"),
+            {% endif %}
+            {% if gang_index < (device.indicatorEndpointNames | length) %}
+            // Indicator LED endpoints: groups/binds can drive the LED without the relay
+            onOff({ endpointNames: ["{{device.indicatorEndpointNames[gang_index]}}"], powerOnBehavior: false }),
+            {% endif %}
             {% endfor %}
             {% for coverName in device.coverNames %}
             windowCovering({ 
