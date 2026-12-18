@@ -1,12 +1,12 @@
 [
   {
-    "fileName": "tlc_switch-1.1.3-7d26d2ff.zigbee",
-    "fileVersion": 285421573,
-    "fileSize": 183410,
-    "url": "https://github.com/lukednguyen/tuya-zigbee-switch/raw/db84eab0a0cd5be178b7b651cff4ea4956d5d61b/bin/router/SWITCH_TUYA_YMNHY6PM_TS0002/tlc_switch-1.1.3-7d26d2ff.zigbee",
+    "fileName": "tlc_switch-1.1.3-02a1853b.zigbee",
+    "fileVersion": 285421576,
+    "fileSize": 183394,
+    "url": "https://github.com/lukednguyen/tuya-zigbee-switch/raw/refs/heads/feat/relay-output-policy/bin/router/SWITCH_TUYA_YMNHY6PM_TS0002/tlc_switch-1.1.3-02a1853b.zigbee",
     "imageType": 47119,
     "manufacturerCode": 4417,
-    "sha512": "f326ba50ab0d59a6b842223e2f16197f1e329418c290e18da15dce7f9035d769fee39afe597ce2a3d6f305ca314ed50b016156ab54856d3623e2db59b0f27118",
+    "sha512": "ac4659de276fb7f58241e66f8bc5cbd804a454c606047171d524b007658710af110e7b6517459c02d4ba75b87ab878b6c974e6a461fcfaef5d73bff35a9772b4",
     "otaHeaderString": "Telink OTA Image\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
     "manufacturerName": [
       "_TZ3000_ymnhy6pm",
@@ -14,13 +14,13 @@
     ]
   },
   {
-    "fileName": "tlc_switch-1.1.3-7d26d2ff-from_tuya.zigbee",
+    "fileName": "tlc_switch-1.1.3-02a1853b-from_tuya.zigbee",
     "fileVersion": 4294967295,
-    "fileSize": 183410,
-    "url": "https://github.com/lukednguyen/tuya-zigbee-switch/raw/db84eab0a0cd5be178b7b651cff4ea4956d5d61b/bin/router/SWITCH_TUYA_YMNHY6PM_TS0002/tlc_switch-1.1.3-7d26d2ff-from_tuya.zigbee",
+    "fileSize": 183394,
+    "url": "https://github.com/lukednguyen/tuya-zigbee-switch/raw/refs/heads/feat/relay-output-policy/bin/router/SWITCH_TUYA_YMNHY6PM_TS0002/tlc_switch-1.1.3-02a1853b-from_tuya.zigbee",
     "imageType": 54179,
     "manufacturerCode": 4417,
-    "sha512": "ac92ae7811891c6334111d27e434c40afc9b834bef2a547d164081de1dd46277ede74fa8864b21abb31c9b2324e214b973ca62db56bedc0bc30e3b9f258fc086",
+    "sha512": "dffcc30c082d32593e0f9a68c9bafa074a59bac74a172798115ab4bc264b79c2021715089ff9505ce908e37cf11ee6ad4c854fa511715349d2434bd782956371",
     "otaHeaderString": "Telink OTA Image\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
     "manufacturerName": [
       "_TZ3000_ymnhy6pm",
