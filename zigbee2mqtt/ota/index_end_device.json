@@ -28,5 +28,35 @@
       "Moes-3-gang",
       "qewo8dlz"
     ]
+  },
+  {
+    "fileName": "tlc_switch-1.1.3-2ae3bb50.zigbee",
+    "fileVersion": 285421568,
+    "fileSize": 152818,
+    "url": "https://github.com/lukednguyen/tuya-zigbee-switch/raw/810e5f9072329b3a50484f24d95cefe0b8664226/bin/end_device/SWITCH_MOES_ALL_TS0011_END_DEVICE/tlc_switch-1.1.3-2ae3bb50.zigbee",
+    "imageType": 43532,
+    "manufacturerCode": 4417,
+    "sha512": "85cf068b0cd5c3d3b887815e60380685307a65d56648b68ff10dfecc290ef53b3f9662f2be72ed2df99943ad3e9c24d635971be1b4bc179784701cf3fa20f22c",
+    "otaHeaderString": "Telink OTA Image\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+    "manufacturerName": [
+      "_TZ3000_hhiodade",
+      "Moes-1-gang",
+      "hhiodade"
+    ]
+  },
+  {
+    "fileName": "tlc_switch-1.1.3-2ae3bb50-from_tuya.zigbee",
+    "fileVersion": 4294967295,
+    "fileSize": 152818,
+    "url": "https://github.com/lukednguyen/tuya-zigbee-switch/raw/810e5f9072329b3a50484f24d95cefe0b8664226/bin/end_device/SWITCH_MOES_ALL_TS0011_END_DEVICE/tlc_switch-1.1.3-2ae3bb50-from_tuya.zigbee",
+    "imageType": 54179,
+    "manufacturerCode": 4417,
+    "sha512": "da4fb381bc6f94a0b75883710b4ded7e78f0199f58351e0d7d080248fa996fd2acd960b45a1400099de22a8f3f373694606d11b10026e7d0b56740c6ec141055",
+    "otaHeaderString": "Telink OTA Image\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+    "manufacturerName": [
+      "_TZ3000_hhiodade",
+      "Moes-1-gang",
+      "hhiodade"
+    ]
   }
 ]
