@@ -1,32 +1,32 @@
 [
   {
-    "fileName": "tlc_switch-1.1.3-043ed9a2.zigbee",
+    "fileName": "tlc_switch-1.1.3-2ae3bb50.zigbee",
     "fileVersion": 285421568,
-    "fileSize": 152834,
-    "url": "https://github.com/lukednguyen/tuya-zigbee-switch/raw/547f9aef093dd5ff0cb09c4c8370f122a28ab7cb/bin/end_device/SWITCH_MOES_ALL_TS0013_END_DEVICE/tlc_switch-1.1.3-043ed9a2.zigbee",
-    "imageType": 43533,
+    "fileSize": 152818,
+    "url": "https://github.com/lukednguyen/tuya-zigbee-switch/raw/refs/heads/feat/moes-1gang-load-mode/bin/end_device/SWITCH_MOES_ALL_TS0011_END_DEVICE/tlc_switch-1.1.3-2ae3bb50.zigbee",
+    "imageType": 43532,
     "manufacturerCode": 4417,
-    "sha512": "dbf477c086c0b66c37cfb79239333045f0bac54907c92e309bc8d687b664642f5f15b181f1d6b92ff0f9c7d765fb10a1089f1736f97c1451956c5dc39c961e6a",
+    "sha512": "85cf068b0cd5c3d3b887815e60380685307a65d56648b68ff10dfecc290ef53b3f9662f2be72ed2df99943ad3e9c24d635971be1b4bc179784701cf3fa20f22c",
     "otaHeaderString": "Telink OTA Image\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
     "manufacturerName": [
-      "_TZ3000_qewo8dlz",
-      "Moes-3-gang",
-      "qewo8dlz"
+      "_TZ3000_hhiodade",
+      "Moes-1-gang",
+      "hhiodade"
     ]
   },
   {
-    "fileName": "tlc_switch-1.1.3-043ed9a2-from_tuya.zigbee",
+    "fileName": "tlc_switch-1.1.3-2ae3bb50-from_tuya.zigbee",
     "fileVersion": 4294967295,
-    "fileSize": 152834,
-    "url": "https://github.com/lukednguyen/tuya-zigbee-switch/raw/547f9aef093dd5ff0cb09c4c8370f122a28ab7cb/bin/end_device/SWITCH_MOES_ALL_TS0013_END_DEVICE/tlc_switch-1.1.3-043ed9a2-from_tuya.zigbee",
+    "fileSize": 152818,
+    "url": "https://github.com/lukednguyen/tuya-zigbee-switch/raw/refs/heads/feat/moes-1gang-load-mode/bin/end_device/SWITCH_MOES_ALL_TS0011_END_DEVICE/tlc_switch-1.1.3-2ae3bb50-from_tuya.zigbee",
     "imageType": 54179,
     "manufacturerCode": 4417,
-    "sha512": "8179c06b95461a43609c8ae2a6bfb80b103699de601694af8be41e2afdcf01c2018fbd7b24fe22ba164d084d2e15cd873cdf09b7b4797ef4926e46fb7761f225",
+    "sha512": "da4fb381bc6f94a0b75883710b4ded7e78f0199f58351e0d7d080248fa996fd2acd960b45a1400099de22a8f3f373694606d11b10026e7d0b56740c6ec141055",
     "otaHeaderString": "Telink OTA Image\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
     "manufacturerName": [
-      "_TZ3000_qewo8dlz",
-      "Moes-3-gang",
-      "qewo8dlz"
+      "_TZ3000_hhiodade",
+      "Moes-1-gang",
+      "hhiodade"
     ]
   }
 ]

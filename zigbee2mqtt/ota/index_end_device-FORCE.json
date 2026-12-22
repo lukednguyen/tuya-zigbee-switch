@@ -1,17 +1,17 @@
 [
   {
-    "fileName": "tlc_switch-1.1.3-043ed9a2-forced.zigbee",
+    "fileName": "tlc_switch-1.1.3-2ae3bb50-forced.zigbee",
     "fileVersion": 4294967295,
-    "fileSize": 152834,
-    "url": "https://github.com/lukednguyen/tuya-zigbee-switch/raw/547f9aef093dd5ff0cb09c4c8370f122a28ab7cb/bin/end_device/SWITCH_MOES_ALL_TS0013_END_DEVICE/tlc_switch-1.1.3-043ed9a2-forced.zigbee",
-    "imageType": 43533,
+    "fileSize": 152818,
+    "url": "https://github.com/lukednguyen/tuya-zigbee-switch/raw/refs/heads/feat/moes-1gang-load-mode/bin/end_device/SWITCH_MOES_ALL_TS0011_END_DEVICE/tlc_switch-1.1.3-2ae3bb50-forced.zigbee",
+    "imageType": 43532,
     "manufacturerCode": 4417,
-    "sha512": "f266cf3bab70ca217744e2ed955702e382517c7ff473b460ace8779bd070f212f911c3fac77518cf9a521f878cbf1bcd5a0ba50acea337c01bf0e68004eeb7f9",
+    "sha512": "a26a7c67fd303ef4a833b71b55096b2dc0168faf2c2188bc8f839f04b4cd692033de2cbe2e91a256234d642a16a06aae77b5f1e2e661f3ecd387bf6739c5c177",
     "otaHeaderString": "Telink OTA Image\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
     "manufacturerName": [
-      "_TZ3000_qewo8dlz",
-      "Moes-3-gang",
-      "qewo8dlz"
+      "_TZ3000_hhiodade",
+      "Moes-1-gang",
+      "hhiodade"
     ]
   }
 ]
