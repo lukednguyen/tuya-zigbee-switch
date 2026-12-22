@@ -1,1 +1,32 @@
-[]
+[
+  {
+    "fileName": "tlc_switch-1.1.3-043ed9a2.zigbee",
+    "fileVersion": 285421568,
+    "fileSize": 152834,
+    "url": "https://github.com/lukednguyen/tuya-zigbee-switch/raw/refs/heads/feat/moes-ts0013-load-mode/bin/end_device/SWITCH_MOES_ALL_TS0013_END_DEVICE/tlc_switch-1.1.3-043ed9a2.zigbee",
+    "imageType": 43533,
+    "manufacturerCode": 4417,
+    "sha512": "dbf477c086c0b66c37cfb79239333045f0bac54907c92e309bc8d687b664642f5f15b181f1d6b92ff0f9c7d765fb10a1089f1736f97c1451956c5dc39c961e6a",
+    "otaHeaderString": "Telink OTA Image\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+    "manufacturerName": [
+      "_TZ3000_qewo8dlz",
+      "Moes-3-gang",
+      "qewo8dlz"
+    ]
+  },
+  {
+    "fileName": "tlc_switch-1.1.3-043ed9a2-from_tuya.zigbee",
+    "fileVersion": 4294967295,
+    "fileSize": 152834,
+    "url": "https://github.com/lukednguyen/tuya-zigbee-switch/raw/refs/heads/feat/moes-ts0013-load-mode/bin/end_device/SWITCH_MOES_ALL_TS0013_END_DEVICE/tlc_switch-1.1.3-043ed9a2-from_tuya.zigbee",
+    "imageType": 54179,
+    "manufacturerCode": 4417,
+    "sha512": "8179c06b95461a43609c8ae2a6bfb80b103699de601694af8be41e2afdcf01c2018fbd7b24fe22ba164d084d2e15cd873cdf09b7b4797ef4926e46fb7761f225",
+    "otaHeaderString": "Telink OTA Image\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+    "manufacturerName": [
+      "_TZ3000_qewo8dlz",
+      "Moes-3-gang",
+      "qewo8dlz"
+    ]
+  }
+]
