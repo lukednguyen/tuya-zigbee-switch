@@ -6171,6 +6171,33 @@ SWITCH_TUYA_B_TS0002:
   info: Supported
   threads: https://github.com/romasku/tuya-zigbee-switch/pull/496
   store: null
+SWITCH_TUYA_CJY6EWAS_TS0003:
+  human_name: Tuya vertical 3-gang touch switch (cjy6ewas)
+  category: switch
+  power: mains
+  neutral: required
+  output: relay
+  device_type: router
+  stock_model_name: TS0003
+  stock_manufacturer_name: _TZ3000_cjy6ewas
+  stock_converter_manufacturer: Tuya
+  stock_converter_model: TS0003
+  override_z2m_device: null
+  tuya_module: ZT3L
+  mcu_family: Telink
+  mcu: TLSR8258
+  config_str: cjy6ewas;TS0003-TB;SD2u;RD7;IB5i;SC3u;RB4;ID4i;SC4u;RC0;IC2i;M;
+  alt_config_str: null
+  old_manufacturer_names: null
+  old_zb_models: null
+  stock_manufacturer_id: 4417
+  stock_image_type: 54179
+  firmware_image_type: 47121
+  build: yes
+  status: in_progress
+  info: ZT3L; pins measured (buttons D2/C3/C4, relays D7/B4/C0 via U2/U4/U3, LEDs B5/D4/C2)
+  threads: null
+  store: null
 SWITCH_TUYA_CN_TS0001:
   human_name: Tuya 1-gang switch
   category: switch
