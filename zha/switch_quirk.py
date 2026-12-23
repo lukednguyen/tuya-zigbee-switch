@@ -492,6 +492,7 @@ CONFIGS = [
     "zgyzgdua;TS0044-MOES;SD2d;IC4i;SC3d;IA0i;SC2d;ID7i;SB4d;ID4i;BTC5;M;",
     "mrpevh8p;TS0041-TB;BB4d;SB5u;ID2;BTB5;M;",
     "yj6k7vfo;TS0041-TB2;SC3u;IB4i;BTB5;M;",
+    "qous95zh;TS0042-TB;SC2u;IC3;SA0u;IB4;BTC4;M;",
     "itb0omhv;TS0041-MOES;SC2u;IC4;BTC2;M;",
     "tzvbimpq;TS0042-MOES;SD2u;ID4;SC3u;ID7;BTD2;M;",
     "pkeqinnt;TS0043-MOES;SD2u;ID4;SC2u;IC4;SC3u;ID7;BTD4;M;",
