@@ -431,6 +431,13 @@ const definitions = [
             "{{zb_model}}",
         {% endfor %}
         ],
+        {% if device.fingerprints %}
+        fingerprint: [
+        {% for zb_model, manufacturer in device.fingerprints %}
+            { modelID: "{{zb_model}}", manufacturerName: "{{manufacturer}}" },
+        {% endfor %}
+        ],
+        {% endif %}
         model: "{{device.model}}",
         vendor: "Tuya-custom",
         description: "Custom switch (https://github.com/romasku/tuya-zigbee-switch)",

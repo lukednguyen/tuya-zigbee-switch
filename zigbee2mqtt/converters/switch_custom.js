@@ -972,6 +972,9 @@ const definitions = [
         zigbeeModel: [
             "TS0002-SC",
         ],
+        fingerprint: [
+            { modelID: "TS0002-SC", manufacturerName: "nuenzetq" },
+        ],
         model: "ZG-2002-RF",
         vendor: "Tuya-custom",
         description: "Custom switch (https://github.com/romasku/tuya-zigbee-switch)",
@@ -1044,6 +1047,9 @@ const definitions = [
     {
         zigbeeModel: [
             "TS0002-SC",
+        ],
+        fingerprint: [
+            { modelID: "TS0002-SC", manufacturerName: "nuenzetq1" },
         ],
         model: "ZG-2002-RF",
         vendor: "Tuya-custom",
@@ -3195,6 +3201,10 @@ const definitions = [
         zigbeeModel: [
             "TS0002-GIR",
             "TS0002-custom",
+        ],
+        fingerprint: [
+            { modelID: "TS0002-custom", manufacturerName: "zmy4lslw" },
+            { modelID: "TS0002-custom", manufacturerName: "Tuya-TS0002-custom" },
         ],
         model: "TS0002_basic",
         vendor: "Tuya-custom",
@@ -5859,52 +5869,9 @@ const definitions = [
         zigbeeModel: [
             "WHD02-custom",
         ],
-        model: "WHD02",
-        vendor: "Tuya-custom",
-        description: "Custom switch (https://github.com/romasku/tuya-zigbee-switch)",
-        extend: [
-            deviceEndpoints({ endpoints: {"switch": 1, "relay": 2, } }),
-            romasku.deviceConfig("device_config", "switch"),
-            romasku.multiPressResetCount("multi_press_reset_count", "switch"),
-            romasku.networkIndicator("network_led", "switch"),
-            romasku.pressAction("switch_press_action", "switch"),
-            romasku.switchMode("switch_mode", "switch"),
-            romasku.switchAction("switch_action_mode", "switch"),
-            romasku.relayMode("switch_relay_mode", "switch"),
-            romasku.relayIndex("switch_relay_index", "switch", 1),
-            romasku.bindedMode("switch_binded_mode", "switch"),
-            romasku.longPressDuration("switch_long_press_duration", "switch"),
-            romasku.levelMoveRate("switch_level_move_rate", "switch"),
-            onOff({ endpointNames: ["relay"] }),
-        ],
-        meta: { multiEndpoint: true },
-        configure: async (device, coordinatorEndpoint, logger) => {
-            const endpoint1 = device.getEndpoint(1);
-            await reporting.bind(endpoint1, coordinatorEndpoint, ["genMultistateInput"]);
-            // switch action:
-            await endpoint1.configureReporting("genMultistateInput", [
-                {
-                    attribute: {ID: 0x0055 /* presentValue */, type: 0x21}, // uint16
-                    minimumReportInterval: 0,
-                    maximumReportInterval: constants.repInterval.MAX,
-                    reportableChange: 1,
-                },
-            ]);
-            const endpoint2 = device.getEndpoint(2);
-            await reporting.onOff(endpoint2, {
-                min: 0,
-                max: constants.repInterval.MAX,
-                change: 1,
-            });
-
-
-
-        },
-        ota: true,
-    },
-    {
-        zigbeeModel: [
-            "WHD02-custom",
+        fingerprint: [
+            { modelID: "WHD02-custom", manufacturerName: "skueekg3" },
+            { modelID: "WHD02-custom", manufacturerName: "Tuya-WHD02-custom" },
         ],
         model: "WHD02",
         vendor: "Tuya-custom",
@@ -5952,6 +5919,61 @@ const definitions = [
     {
         zigbeeModel: [
             "WHD02-custom",
+        ],
+        fingerprint: [
+            { modelID: "WHD02-custom", manufacturerName: "skueekg3" },
+            { modelID: "WHD02-custom", manufacturerName: "Tuya-WHD02-custom" },
+        ],
+        model: "WHD02",
+        vendor: "Tuya-custom",
+        description: "Custom switch (https://github.com/romasku/tuya-zigbee-switch)",
+        extend: [
+            deviceEndpoints({ endpoints: {"switch": 1, "relay": 2, } }),
+            romasku.deviceConfig("device_config", "switch"),
+            romasku.multiPressResetCount("multi_press_reset_count", "switch"),
+            romasku.networkIndicator("network_led", "switch"),
+            romasku.pressAction("switch_press_action", "switch"),
+            romasku.switchMode("switch_mode", "switch"),
+            romasku.switchAction("switch_action_mode", "switch"),
+            romasku.relayMode("switch_relay_mode", "switch"),
+            romasku.relayIndex("switch_relay_index", "switch", 1),
+            romasku.bindedMode("switch_binded_mode", "switch"),
+            romasku.longPressDuration("switch_long_press_duration", "switch"),
+            romasku.levelMoveRate("switch_level_move_rate", "switch"),
+            onOff({ endpointNames: ["relay"] }),
+        ],
+        meta: { multiEndpoint: true },
+        configure: async (device, coordinatorEndpoint, logger) => {
+            const endpoint1 = device.getEndpoint(1);
+            await reporting.bind(endpoint1, coordinatorEndpoint, ["genMultistateInput"]);
+            // switch action:
+            await endpoint1.configureReporting("genMultistateInput", [
+                {
+                    attribute: {ID: 0x0055 /* presentValue */, type: 0x21}, // uint16
+                    minimumReportInterval: 0,
+                    maximumReportInterval: constants.repInterval.MAX,
+                    reportableChange: 1,
+                },
+            ]);
+            const endpoint2 = device.getEndpoint(2);
+            await reporting.onOff(endpoint2, {
+                min: 0,
+                max: constants.repInterval.MAX,
+                change: 1,
+            });
+
+
+
+        },
+        ota: true,
+    },
+    {
+        zigbeeModel: [
+            "WHD02-custom",
+        ],
+        fingerprint: [
+            { modelID: "WHD02-custom", manufacturerName: "skueekg3" },
+            { modelID: "WHD02-custom", manufacturerName: "Tuya-WHD02-custom" },
         ],
         model: "WHD02",
         vendor: "Tuya-custom",
@@ -7100,6 +7122,10 @@ const definitions = [
     {
         zigbeeModel: [
             "TS0002-custom",
+        ],
+        fingerprint: [
+            { modelID: "TS0002-custom", manufacturerName: "01gpyda5" },
+            { modelID: "TS0002-custom", manufacturerName: "Tuya-TS0002-custom" },
         ],
         model: "TS0002_basic",
         vendor: "Tuya-custom",
@@ -11938,6 +11964,9 @@ const definitions = [
         zigbeeModel: [
             "TS0726-3-BS",
         ],
+        fingerprint: [
+            { modelID: "TS0726-3-BS", manufacturerName: "iedhxgyi" },
+        ],
         model: "EC-GL86ZPCS31",
         vendor: "Tuya-custom",
         description: "Custom switch (https://github.com/romasku/tuya-zigbee-switch)",
@@ -12382,6 +12411,9 @@ const definitions = [
     {
         zigbeeModel: [
             "TS0726-3-BS",
+        ],
+        fingerprint: [
+            { modelID: "TS0726-3-BS", manufacturerName: "r2fgo9ks" },
         ],
         model: "EC-SL-FK86ZPCS31",
         vendor: "Tuya-custom",
@@ -14316,6 +14348,9 @@ const definitions = [
         zigbeeModel: [
             "TS0003-YBJ",
         ],
+        fingerprint: [
+            { modelID: "TS0003-YBJ", manufacturerName: "ybjqjsuz" },
+        ],
         model: "TS0003",
         vendor: "Tuya-custom",
         description: "Custom switch (https://github.com/romasku/tuya-zigbee-switch)",
@@ -14444,6 +14479,9 @@ const definitions = [
     {
         zigbeeModel: [
             "TS0003-YBJ",
+        ],
+        fingerprint: [
+            { modelID: "TS0003-YBJ", manufacturerName: "ybjqjsuz" },
         ],
         model: "TS0003",
         vendor: "Tuya-custom",
@@ -16678,6 +16716,9 @@ const definitions = [
         zigbeeModel: [
             "TS0002-TB",
         ],
+        fingerprint: [
+            { modelID: "TS0002-TB", manufacturerName: "jjdkhueq" },
+        ],
         model: "TS0002",
         vendor: "Tuya-custom",
         description: "Custom switch (https://github.com/romasku/tuya-zigbee-switch)",
@@ -16769,6 +16810,9 @@ const definitions = [
     {
         zigbeeModel: [
             "TS0003-TB",
+        ],
+        fingerprint: [
+            { modelID: "TS0003-TB", manufacturerName: "cjy6ewas" },
         ],
         model: "TS0003",
         vendor: "Tuya-custom",
@@ -17070,6 +17114,9 @@ const definitions = [
         zigbeeModel: [
             "TS0002-TB",
         ],
+        fingerprint: [
+            { modelID: "TS0002-TB", manufacturerName: "ymnhy6pm" },
+        ],
         model: "TS0002",
         vendor: "Tuya-custom",
         description: "Custom switch (https://github.com/romasku/tuya-zigbee-switch)",
@@ -17165,6 +17212,9 @@ const definitions = [
     {
         zigbeeModel: [
             "TS0003-TB",
+        ],
+        fingerprint: [
+            { modelID: "TS0003-TB", manufacturerName: "nrdwow8a" },
         ],
         model: "TS0003",
         vendor: "Tuya-custom",
