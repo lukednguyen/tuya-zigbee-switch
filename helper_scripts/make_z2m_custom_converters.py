@@ -1,4 +1,6 @@
 import argparse
+import sys
+from collections import Counter
 from pathlib import Path
 
 import yaml
@@ -10,6 +12,35 @@ env = Environment(
     trim_blocks=True,
     lstrip_blocks=True,
 )
+
+
+def add_fingerprints(devices):
+    """Tell boards apart by manufacturer name where they share a zigbee model."""
+    # Z2M looks up zigbee models case-insensitively
+    model_users = Counter(
+        model for device in devices for model in {m.lower() for m in device["zb_models"]}
+    )
+    seen = {}
+    for device in devices:
+        definition = {
+            key: value
+            for key, value in device.items()
+            if key not in ("board", "zb_models", "manufacturers", "fingerprints")
+        }
+        device["fingerprints"] = []
+        for zb_model in device["zb_models"]:
+            for manufacturer in device["manufacturers"]:
+                board, other = seen.setdefault(
+                    (zb_model.lower(), manufacturer), (device["board"], definition)
+                )
+                if other != definition:
+                    sys.exit(
+                        f"{board} and {device['board']} both report "
+                        f"{manufacturer};{zb_model} but need different converters"
+                    )
+                if model_users[zb_model.lower()] > 1:
+                    device["fingerprints"].append((zb_model, manufacturer))
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
@@ -30,7 +61,7 @@ if __name__ == "__main__":
 
     devices = []
 
-    for device in db.values():
+    for board, device in db.items():
         # Skip if build == no. Defaults to yes
         if not device.get("build", True):
             continue
@@ -125,6 +156,9 @@ if __name__ == "__main__":
 
         devices.append(
             {
+                "board": board,
+                "manufacturers": [zb_manufacturer]
+                + (device.get("old_manufacturer_names") or []),
                 "zb_models": [zb_model] + (device.get("old_zb_models") or []),
                 "model": device.get("override_z2m_device")
                 or device["stock_converter_model"],
@@ -138,6 +172,8 @@ if __name__ == "__main__":
                 "has_battery_cluster": has_battery_cluster,
             }
         )
+
+    add_fingerprints(devices)
 
     template = env.get_template("switch_custom.js.jinja")
 
