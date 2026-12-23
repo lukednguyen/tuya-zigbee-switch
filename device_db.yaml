@@ -3775,6 +3775,33 @@ REMOTE_TUYA_BUTTON_TS0041_2:
   info: Not working
   threads: https://github.com/romasku/tuya-zigbee-switch/issues/403
   store: null
+REMOTE_TUYA_QOUS95ZH_TS0042:
+  human_name: Tuya 2-gang scene switch (qous95zh)
+  category: remote
+  power: CR2032
+  neutral: without
+  output: nothing
+  device_type: end_device
+  stock_model_name: TS0042
+  stock_manufacturer_name: _TZ3000_qous95zh
+  stock_converter_manufacturer: Tuya
+  stock_converter_model: TS0042
+  override_z2m_device: null
+  tuya_module: ZT3L
+  mcu_family: Telink
+  mcu: TLSR8258
+  config_str: qous95zh;TS0042-TB;SC2u;IC3;SA0u;IB4;BTC4;M;
+  alt_config_str: null
+  old_manufacturer_names: null
+  old_zb_models: null
+  stock_manufacturer_id: 4417
+  stock_image_type: 54179
+  firmware_image_type: 47122
+  build: yes
+  status: in_progress
+  info: ZT3L; pins measured (buttons C2/A0, LEDs C3/B4 via transistors U14/U16, battery ADC C4)
+  threads: null
+  store: null
 REMOTE_TUYA_SWITCH_TS0041:
   human_name: Tuya/Moes 1-gang scene switch
   category: remote
